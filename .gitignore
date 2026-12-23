@@ -1,7 +1,8 @@
 bin/
 obj/
 publish/
-dist/
+dist/*
+!dist/SPrimePC-Setup.exe
 .vs/
 .remember/
 .test-*/
