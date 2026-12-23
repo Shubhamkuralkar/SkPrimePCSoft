@@ -1,0 +1,35 @@
+<UserControl x:Class="SPrimePC.App.Views.BigFilesPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Style="{StaticResource H1}" Text="Big files"/>
+      <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="Find what is filling your PC. Files that belong to Windows or installed programs are never listed."/>
+      <WrapPanel>
+        <ComboBox x:Name="Where" Width="170" Margin="0,0,8,8" SelectionChanged="WhereChanged" AutomationProperties.Name="Where to look"/>
+        <ComboBox x:Name="Size" Width="140" Margin="0,0,8,8" SelectedIndex="1" AutomationProperties.Name="Smallest size"><ComboBoxItem Content="Over 10 MB" Tag="10"/><ComboBoxItem Content="Over 50 MB" Tag="50"/><ComboBoxItem Content="Over 100 MB" Tag="100"/><ComboBoxItem Content="Over 500 MB" Tag="500"/><ComboBoxItem Content="Over 1 GB" Tag="1024"/></ComboBox>
+        <Button x:Name="ScanButton" Style="{StaticResource Primary}" Content="Find files" Margin="0,0,20,8" Click="ScanClick"/>
+        <ComboBox x:Name="TypeFilter" Width="140" Margin="0,0,8,8" SelectionChanged="ViewChanged" AutomationProperties.Name="File type"/>
+        <ComboBox x:Name="SortBy" Width="150" Margin="0,0,8,8" SelectedIndex="0" SelectionChanged="ViewChanged" AutomationProperties.Name="Sort by"><ComboBoxItem Content="Biggest first"/><ComboBoxItem Content="Smallest first"/><ComboBoxItem Content="Oldest first"/><ComboBoxItem Content="Newest first"/><ComboBoxItem Content="Name"/></ComboBox>
+      </WrapPanel>
+      <TextBlock x:Name="Status" Style="{StaticResource Note}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,2,0,10" Text="Choose where to look, then select Find files."/>
+    </StackPanel>
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="ShowButton" Content="Show in folder" Click="ShowClick" Margin="0,0,8,0"/>
+        <Button x:Name="ForeverButton" Style="{StaticResource DangerButton}" Content="Delete forever" Click="ForeverClick" Margin="0,0,8,0"/>
+        <Button x:Name="BinButton" Style="{StaticResource Primary}" Content="Move to Recycle Bin" Click="BinClick"/>
+      </StackPanel>
+      <TextBlock x:Name="Chosen" VerticalAlignment="Center"/>
+    </DockPanel>
+    <DataGrid x:Name="Grid" SelectionChanged="GridSelection">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Width="44" CanUserResize="False"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox IsChecked="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{Binding File.Name}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+        <DataGridTextColumn Header="Name" Width="2*" IsReadOnly="True" Binding="{Binding File.Name}" ElementStyle="{StaticResource Cell}"/>
+        <DataGridTextColumn Header="Size" Width="96" IsReadOnly="True" Binding="{Binding File.SizeText}" SortMemberPath="File.Size" ElementStyle="{StaticResource Cell}"/>
+        <DataGridTextColumn Header="Type" Width="100" IsReadOnly="True" Binding="{Binding File.Type}" ElementStyle="{StaticResource CellMuted}"/>
+        <DataGridTextColumn Header="Changed" Width="106" IsReadOnly="True" Binding="{Binding File.Modified, StringFormat=dd MMM yyyy}" SortMemberPath="File.Modified" ElementStyle="{StaticResource CellMuted}"/>
+        <DataGridTextColumn Header="Folder" Width="3*" IsReadOnly="True" Binding="{Binding File.Folder}" ElementStyle="{StaticResource CellMuted}"/>
+        <DataGridTextColumn Header="Note" Width="140" IsReadOnly="True" Binding="{Binding Note}" ElementStyle="{StaticResource CellMuted}"/>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

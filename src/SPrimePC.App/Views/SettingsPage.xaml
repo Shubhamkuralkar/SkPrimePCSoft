@@ -1,0 +1,31 @@
+<UserControl x:Class="SPrimePC.App.Views.SettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel MaxWidth="760" HorizontalAlignment="Left" Margin="0,0,12,0">
+    <TextBlock Style="{StaticResource H1}" Text="Settings" Margin="0,0,0,16"/>
+    <Border Style="{StaticResource Card}"><StackPanel>
+      <TextBlock Style="{StaticResource H2}" Text="Theme"/>
+      <WrapPanel x:Name="Themes" Margin="-5,10,0,0"/>
+      <TextBlock Style="{StaticResource H2}" Text="Accent colour" Margin="0,16,0,0"/>
+      <WrapPanel x:Name="Accents" Margin="-5,8,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,12,0,0"><StackPanel>
+      <TextBlock Style="{StaticResource H2}" Text="Ways to unlock"/>
+      <DockPanel Margin="0,16,0,0"><Button DockPanel.Dock="Right" Content="Change PIN" Click="PinClick" VerticalAlignment="Center"/><StackPanel><TextBlock Text="PIN or password" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Note}" Text="Always on. Used on its own or together with the options below."/></StackPanel></DockPanel>
+      <DockPanel Margin="0,16,0,0"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0"><Button x:Name="FaceSetup" Click="FaceSetupClick" Margin="0,0,12,0" VerticalAlignment="Center"/><CheckBox x:Name="FaceSwitch" Style="{StaticResource Switch}" Click="MethodClick" AutomationProperties.Name="Face unlock"/></StackPanel>
+        <StackPanel><TextBlock Text="Face" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Note}" Text="Uses your camera. Pictures are never saved, only a numeric face print on this PC."/></StackPanel></DockPanel>
+      <CheckBox x:Name="HeadTurn" Content="Ask me to turn my head, so a photo of me is harder to use" Margin="0,10,0,0" Click="MethodClick"/>
+      <CheckBox x:Name="AutoScan" Content="Start looking for my face when I open SPrimePC" Margin="0,8,0,0" Click="GeneralClick"/>
+      <DockPanel Margin="0,16,0,0"><StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="16,0,0,0"><Button x:Name="VoiceSetup" Click="VoiceSetupClick" Margin="0,0,12,0" VerticalAlignment="Center"/><CheckBox x:Name="VoiceSwitch" Style="{StaticResource Switch}" Click="MethodClick" AutomationProperties.Name="Voice unlock"/></StackPanel>
+        <StackPanel><TextBlock Text="Voice" FontWeight="SemiBold"/><TextBlock Style="{StaticResource Note}" Text="Checks your secret phrase and that it is your voice. A good recording of you could fool it."/></StackPanel></DockPanel>
+      <TextBlock Style="{StaticResource H2}" Text="When more than one is on" Margin="0,22,0,0"/>
+      <RadioButton x:Name="ModeAny" GroupName="Mode" Margin="0,12,0,0" Click="MethodClick"><StackPanel><TextBlock Text="Any one opens the app"/><TextBlock Style="{StaticResource Note}" Text="Fastest."/></StackPanel></RadioButton>
+      <RadioButton x:Name="ModeAll" GroupName="Mode" Margin="0,10,0,0" Click="MethodClick"><StackPanel><TextBlock Text="All of them are needed"/><TextBlock Style="{StaticResource Note}" Text="Safest. If your camera or microphone breaks, you will need your recovery key."/></StackPanel></RadioButton>
+    </StackPanel></Border>
+    <Border Style="{StaticResource Card}" Margin="0,12,0,0"><StackPanel>
+      <TextBlock Style="{StaticResource H2}" Text="Locking and startup"/>
+      <DockPanel Margin="0,14,0,0"><ComboBox x:Name="AutoLock" DockPanel.Dock="Right" Width="160" SelectionChanged="AutoLockChanged" AutomationProperties.Name="Lock when I'm away"/><TextBlock Text="Lock when I'm away for" VerticalAlignment="Center"/></DockPanel>
+      <CheckBox x:Name="LockWithWindows" Content="Lock when Windows locks" Margin="0,14,0,0" Click="GeneralClick"/>
+      <CheckBox x:Name="CloseToTray" Content="Keep running in the tray when I close the window" Margin="0,10,0,0" Click="GeneralClick"/>
+      <CheckBox x:Name="StartWithWindows" Content="Start with Windows" Margin="0,10,0,0" Click="GeneralClick"/>
+    </StackPanel></Border>
+  </StackPanel></ScrollViewer>
+</UserControl>

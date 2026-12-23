@@ -1,0 +1,21 @@
+<UserControl x:Class="SPrimePC.App.Views.LockView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Width="360" VerticalAlignment="Center" HorizontalAlignment="Center">
+    <Image Source="/Assets/shield.png" Width="56" Height="56" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <TextBlock Style="{StaticResource H1}" Text="SPrimePC is locked" Margin="0,14,0,4"/>
+    <TextBlock x:Name="Intro" Style="{StaticResource Note}" Margin="0,0,0,18"/>
+    <Border x:Name="CameraBox" Visibility="Collapsed" Height="230" CornerRadius="8" Margin="0,0,0,12" Background="{DynamicResource Raised}" ClipToBounds="True">
+      <Image x:Name="Picture" Stretch="UniformToFill" RenderTransformOrigin="0.5,0.5"><Image.RenderTransform><ScaleTransform ScaleX="-1"/></Image.RenderTransform></Image>
+    </Border>
+    <ProgressBar x:Name="Level" Visibility="Collapsed" Maximum="1" Margin="0,0,0,12"/>
+    <StackPanel x:Name="PinRow">
+      <PasswordBox x:Name="Pin" FontSize="17" AutomationProperties.Name="PIN or password"/>
+      <Button x:Name="PinButton" Style="{StaticResource Primary}" Content="Unlock" Margin="0,10,0,0" IsDefault="True" Click="PinClick"/>
+    </StackPanel>
+    <UniformGrid Rows="1" Margin="-4,10,-4,0">
+      <Button x:Name="FaceButton" Content="Use my face" Margin="4,0" Click="FaceClick"/>
+      <Button x:Name="VoiceButton" Content="Use my voice" Margin="4,0" Click="VoiceClick"/>
+    </UniformGrid>
+    <TextBlock x:Name="Status" TextWrapping="Wrap" Margin="0,14,0,0" MinHeight="40" AutomationProperties.LiveSetting="Polite"/>
+    <Button Style="{StaticResource Link}" Content="Forgot your PIN?" HorizontalAlignment="Left" Margin="-6,4,0,0" Click="ForgotClick"/>
+  </StackPanel>
+</UserControl>

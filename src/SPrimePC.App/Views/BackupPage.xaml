@@ -1,0 +1,14 @@
+<UserControl x:Class="SPrimePC.App.Views.BackupPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top"><TextBlock Style="{StaticResource H1}" Text="Backup"/>
+      <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="Copies new and changed files to another place, such as a USB drive. Nothing is ever deleted from a backup. Daily backups run while SPrimePC is open or in the tray."/>
+      <Button Style="{StaticResource Primary}" Content="Add a folder to back up" HorizontalAlignment="Left" Click="AddClick" Margin="0,0,0,14"/></StackPanel>
+    <Grid VerticalAlignment="Top"><TextBlock x:Name="Empty" Style="{StaticResource Note}" Text="No backups yet. Add a folder to protect it."/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsControl x:Name="List" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+      <Border Style="{StaticResource Card}" Margin="0,0,0,10"><DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"><CheckBox Content="Daily" IsChecked="{Binding Daily}" Click="DailyClick" Margin="0,0,16,0" VerticalAlignment="Center"/><Button Content="Back up now" Click="RunClick" Margin="0,0,8,0"/><Button Style="{StaticResource Link}" Content="Remove" Click="RemoveClick"/></StackPanel>
+        <StackPanel><TextBlock Text="{Binding Source}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Style="{StaticResource Note}" Text="{Binding Target, StringFormat=Saved to {0}}"/><TextBlock Style="{StaticResource Note}" Text="{Binding LastResult}"/></StackPanel>
+      </DockPanel></Border>
+    </DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer></Grid>
+  </DockPanel>
+</UserControl>
