@@ -1,0 +1,22 @@
+<UserControl x:Class="SPrimePC.App.Views.ServicesPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Style="{StaticResource H1}" Text="Services"/>
+      <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="Programs that run in the background without a window. Turn off the ones you don't need. The ones Windows needs, and security software, can't be changed here."/>
+      <WrapPanel>
+        <TextBlock Style="{StaticResource Note}" Text="Find" VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <TextBox x:Name="Find" Width="260" Margin="0,0,8,8" TextChanged="FindChanged" ToolTip="Type part of a name, a company or what it does" AutomationProperties.Name="Find a service"/>
+        <ComboBox x:Name="Which" Width="200" Margin="0,0,8,8" SelectedIndex="0" SelectionChanged="WhichChanged" AutomationProperties.Name="Which services"><ComboBoxItem Content="You can change"/><ComboBoxItem Content="Running now"/><ComboBoxItem Content="All services"/></ComboBox>
+      </WrapPanel>
+      <TextBlock x:Name="Status" Style="{StaticResource Note}" Margin="0,2,0,10"/>
+    </StackPanel>
+    <DataGrid x:Name="Grid" RowHeight="50">
+      <DataGrid.Columns>
+        <DataGridTemplateColumn Header="Service" Width="3*" SortMemberPath="Item.Title"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel VerticalAlignment="Center"><TextBlock Style="{StaticResource Cell}" Text="{Binding Item.Title}" ToolTip="{Binding Item.Name}"/><TextBlock Style="{StaticResource CellMuted}" FontSize="12" Text="{Binding Item.Description}" ToolTip="{Binding Item.Description}"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+        <DataGridTextColumn Header="Now" Width="85" IsReadOnly="True" Binding="{Binding Now}" ElementStyle="{StaticResource Cell}"/>
+        <DataGridTextColumn Header="Starts" Width="135" IsReadOnly="True" Binding="{Binding Starts}" ElementStyle="{StaticResource CellMuted}"/>
+        <DataGridTemplateColumn Header="Action" Width="150"><DataGridTemplateColumn.CellTemplate><DataTemplate><Grid><Button Content="Change" Padding="12,5" HorizontalAlignment="Left" Click="ChangeClick" Visibility="{Binding CanChange}"/><TextBlock Style="{StaticResource CellMuted}" Text="{Binding Item.Fixed}"/></Grid></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

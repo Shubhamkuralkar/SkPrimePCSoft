@@ -3,6 +3,7 @@
     <StackPanel DockPanel.Dock="Top">
       <TextBlock Style="{StaticResource H1}" Text="Clean up"/>
       <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="Clears files that Windows and programs leave behind. Your own documents are not touched."/>
+      <DockPanel Margin="0,0,0,14"><Button x:Name="WindowsButton" DockPanel.Dock="Right" Content="Clean Windows files" Click="WindowsClick" Visibility="Collapsed"/><CheckBox x:Name="Deep" Content="Deep clean: look in more places" VerticalAlignment="Center" Click="DeepClick"/></DockPanel>
     </StackPanel>
     <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button x:Name="CheckButton" Content="Check again" Click="CheckClick" Margin="0,0,8,0"/><Button x:Name="CleanButton" Style="{StaticResource Primary}" Content="Clean" Click="CleanClick"/></StackPanel>

@@ -4,6 +4,8 @@ public enum FileType { All, Video, Pictures, Music, Documents, Archives, Install
 
 public sealed record FoundFile(string Path, long Size, DateTime Modified)
 {
+    /// <summary>Extra details to show, such as the picture size.</summary>
+    public string Info { get; init; } = "";
     public string Name => System.IO.Path.GetFileName(Path);
     public string Folder => System.IO.Path.GetDirectoryName(Path) ?? "";
     public string SizeText => Sizes.Format(Size);
@@ -20,7 +22,7 @@ public static class DiskScanner
     {
         void Add(FileType type, string list) { foreach (var e in list.Split(' ')) Types["." + e] = type; }
         Add(FileType.Video, "mp4 mkv avi mov wmv flv webm m4v mpg mpeg ts 3gp");
-        Add(FileType.Pictures, "jpg jpeg png gif bmp tif tiff webp heic raw cr2 nef psd svg");
+        Add(FileType.Pictures, "jpg jpeg png gif bmp tif tiff webp heic heif raw dng arw cr2 nef psd svg");
         Add(FileType.Music, "mp3 wav flac aac m4a ogg wma");
         Add(FileType.Documents, "pdf doc docx xls xlsx xlsm ppt pptx txt csv odt rtf epub");
         Add(FileType.Archives, "zip rar 7z tar gz bz2 xz iso img vhd vhdx bak");

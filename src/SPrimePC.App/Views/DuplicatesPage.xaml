@@ -2,14 +2,16 @@
   <DockPanel>
     <StackPanel DockPanel.Dock="Top">
       <TextBlock Style="{StaticResource H1}" Text="Duplicates"/>
-      <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="Finds files with exactly the same content, even if the names differ. One copy in each group is always kept."/>
+      <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="Finds copies by what is inside them, so the names don't matter. One copy in each group is always kept."/>
       <WrapPanel>
         <ComboBox x:Name="Where" Width="170" Margin="0,0,8,8" SelectionChanged="WhereChanged" AutomationProperties.Name="Where to look"/>
-        <ComboBox x:Name="Size" Width="140" Margin="0,0,8,8" SelectedIndex="1" AutomationProperties.Name="Smallest size"><ComboBoxItem Content="Over 100 KB" Tag="100"/><ComboBoxItem Content="Over 1 MB" Tag="1024"/><ComboBoxItem Content="Over 10 MB" Tag="10240"/><ComboBoxItem Content="Over 100 MB" Tag="102400"/></ComboBox>
+        <ComboBox x:Name="Type" Width="135" Margin="0,0,8,8" SelectedIndex="0" AutomationProperties.Name="Kind of file"><ComboBoxItem Content="All files" Tag="All"/><ComboBoxItem Content="Photos" Tag="Pictures"/><ComboBoxItem Content="Videos" Tag="Video"/><ComboBoxItem Content="Music" Tag="Music"/><ComboBoxItem Content="Documents" Tag="Documents"/></ComboBox>
+        <ComboBox x:Name="Size" Width="135" Margin="0,0,8,8" SelectedIndex="1" AutomationProperties.Name="Smallest size"><ComboBoxItem Content="Any size" Tag="0"/><ComboBoxItem Content="Over 10 KB" Tag="10"/><ComboBoxItem Content="Over 100 KB" Tag="100"/><ComboBoxItem Content="Over 1 MB" Tag="1024"/><ComboBoxItem Content="Over 10 MB" Tag="10240"/><ComboBoxItem Content="Over 100 MB" Tag="102400"/></ComboBox>
         <Button x:Name="ScanButton" Style="{StaticResource Primary}" Content="Find duplicates" Margin="0,0,8,8" Click="ScanClick"/>
-        <Button x:Name="PickButton" Content="Tick all but the oldest" Margin="0,0,8,8" Click="PickClick" IsEnabled="False"/>
       </WrapPanel>
+      <CheckBox x:Name="Looks" IsChecked="True" Margin="0,0,0,10" Content="Also find the same photo or video saved in another size or quality" ToolTip="For example the original and the copy WhatsApp made. This takes longer."/>
       <TextBlock x:Name="Status" Style="{StaticResource Note}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,2,0,10" Text="Choose where to look, then select Find duplicates."/>
+      <WrapPanel x:Name="PickBar" Visibility="Collapsed"><Button x:Name="PickButton" Content="Tick identical copies" Margin="0,0,8,10" Click="PickClick" ToolTip="Keeps the oldest file in each identical group"/><Button x:Name="PickLooksButton" Content="Tick smaller versions" Margin="0,0,8,10" Click="PickLooksClick" ToolTip="Keeps the best version of each photo and video"/></WrapPanel>
     </StackPanel>
     <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
       <Button x:Name="BinButton" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Move to Recycle Bin" Click="BinClick" IsEnabled="False"/>
@@ -19,9 +21,15 @@
       <ListBox x:Name="Groups" Background="Transparent" BorderThickness="0" Focusable="False" VirtualizingPanel.ScrollUnit="Pixel" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
         <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,12"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
         <ListBox.ItemTemplate><DataTemplate><StackPanel>
-          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{DynamicResource Text}"/>
+          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="{DynamicResource Text}" TextTrimming="CharacterEllipsis"/>
+          <TextBlock Text="{Binding Kind}" Style="{StaticResource Note}"/>
           <ItemsControl ItemsSource="{Binding Rows}" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
-            <CheckBox IsChecked="{Binding Selected}" Margin="0,8,0,0"><TextBlock Text="{Binding File.Path}" Style="{StaticResource CellMuted}" ToolTip="{Binding File.Path}"/></CheckBox>
+            <DockPanel Margin="0,8,0,0"><Button DockPanel.Dock="Right" Style="{StaticResource Link}" Content="Show" Click="ShowClick" VerticalAlignment="Center" ToolTip="Show it in its folder"/>
+              <CheckBox IsChecked="{Binding Selected}" AutomationProperties.Name="{Binding File.Path}"><DockPanel>
+                <Image x:Name="Picture" DockPanel.Dock="Left" Width="56" Height="42" Margin="0,0,10,0" Visibility="Collapsed"/>
+                <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding File.Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding File.Path}"/><TextBlock Text="{Binding Details}" Style="{StaticResource Note}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding File.Path}"/></StackPanel>
+              </DockPanel></CheckBox></DockPanel>
+            <DataTemplate.Triggers><DataTrigger Binding="{Binding IsPicture}" Value="True"><Setter TargetName="Picture" Property="Visibility" Value="Visible"/><Setter TargetName="Picture" Property="Source" Value="{Binding Thumb, IsAsync=True}"/></DataTrigger></DataTemplate.Triggers>
           </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
         </StackPanel></DataTemplate></ListBox.ItemTemplate>
       </ListBox>

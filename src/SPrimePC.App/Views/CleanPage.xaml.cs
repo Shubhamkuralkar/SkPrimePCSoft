@@ -18,7 +18,7 @@ public partial class CleanPage : UserControl
         public event PropertyChangedEventHandler? PropertyChanged;
     }
 
-    readonly List<Item> _items;
+    List<Item> _items;
     bool _busy;
 
     public CleanPage()
@@ -50,6 +50,36 @@ public partial class CleanPage : UserControl
         _busy = false;
         CheckButton.IsEnabled = true;
         Total();
+    }
+
+    async void DeepClick(object sender, RoutedEventArgs e)
+    {
+        var deep = Deep.IsChecked == true;
+        WindowsButton.Visibility = deep ? Visibility.Visible : Visibility.Collapsed;
+        List<CleanCategory> wanted = deep ? [.. Cleaner.Categories(), .. Cleaner.DeepCategories()] : Cleaner.Categories();
+        // What is already counted or unticked stays as it is.
+        _items = [.. wanted.Select(c => _items.Find(i => i.Category.Name == c.Name) ?? new Item(c, Total))];
+        List.ItemsSource = _items;
+        Status.Text = "";
+        await Check();
+    }
+
+    async void WindowsClick(object sender, RoutedEventArgs e)
+    {
+        if (!Dialog.Confirm("Clean Windows files?", "Removes old update files, logs and crash files. Windows asks for administrator permission and it can take 10 minutes or more. Afterwards, updates that are already installed can't be uninstalled.", "Clean", true)) return;
+        await Ui.Busy(this, async () =>
+        {
+            Status.Text = "Cleaning Windows files. This can take a while.";
+            var drive = new System.IO.DriveInfo(Environment.SystemDirectory[..1]);
+            var before = drive.AvailableFreeSpace;
+            try
+            {
+                var code = await AdminTask.Run("clean");
+                var freed = Math.Max(0, drive.AvailableFreeSpace - before);
+                Status.Text = $"About {Sizes.Format(freed)} freed." + (code is 0 or 3010 ? "" : " Windows could not remove its old updates now. Restart the PC and try again.");
+            }
+            catch (OperationCanceledException x) { Status.Text = x.Message; }
+        });
     }
 
     async void CheckClick(object sender, RoutedEventArgs e) { Status.Text = ""; await Check(); }

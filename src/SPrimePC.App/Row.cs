@@ -13,6 +13,9 @@ public sealed class Row(FoundFile file) : INotifyPropertyChanged
         get => _selected;
         set { if (_selected == value) return; _selected = value; PropertyChanged?.Invoke(this, new(nameof(Selected))); }
     }
+    public string Details => $"{(File.Info.Length > 0 ? File.Info + "  ·  " : "")}{File.SizeText}  ·  {File.Modified:dd MMM yyyy}{(File.UsedByProgram ? "  ·  Program data" : "")}  ·  {File.Folder}";
+    public bool IsPicture => File.Type == FileType.Pictures;
+    public System.Windows.Media.ImageSource? Thumb => IsPicture ? Thumbs.Load(File.Path, 96) : null;
     public string Note => File.UsedByProgram ? "Program data" : "";
     public event PropertyChangedEventHandler? PropertyChanged;
 }

@@ -22,6 +22,9 @@ public partial class SettingsPage : UserControl
         CloseToTray.IsChecked = Settings.CloseToTray;
         StartWithWindows.IsChecked = StartupManager.StartsWithWindows;
         AutoScan.IsChecked = Settings.ScanFaceOnOpen;
+        WallpaperLevel.ItemsSource = Wallpaper.Levels.Select(l => l.Name);
+        WallpaperLevel.SelectedIndex = Math.Clamp(Settings.WallpaperLevel, 0, Wallpaper.Levels.Length - 1);
+        ShowWallpaperButtons();
         BuildThemes();
         ShowSecurity();
     }
@@ -67,6 +70,43 @@ public partial class SettingsPage : UserControl
         if (chosen) button.SetResourceReference(BorderBrushProperty, "Accent"); else button.BorderBrush = Brushes.Transparent;
         button.Click += (_, _) => click();
         return button;
+    }
+
+    void ShowWallpaperButtons()
+    {
+        WallpaperPick.Content = Wallpaper.On ? "Change picture" : "Choose picture";
+        WallpaperOff.Visibility = WallpaperHow.Visibility = Wallpaper.On ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    void WallpaperClick(object sender, RoutedEventArgs e)
+    {
+        var dialog = new Microsoft.Win32.OpenFileDialog { Title = "Which picture do you want behind the app?", Filter = "Pictures|*.jpg;*.jpeg;*.png;*.bmp;*.gif;*.webp;*.heic;*.tif;*.tiff|All files|*.*", InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures) };
+        if (dialog.ShowDialog() == true) UseWallpaper(dialog.FileName);
+    }
+
+    public void UseWallpaper(string path)
+    {
+        try
+        {
+            if (!Wallpaper.Set(path)) { Dialog.Info("That picture can't be used", "Windows can't read this file as a picture. Try a JPG or PNG."); return; }
+        }
+        catch (Exception x) when (x is System.IO.IOException or UnauthorizedAccessException) { Dialog.Error(x); return; }
+        ShowWallpaperButtons();
+        Restyle();
+    }
+
+    void WallpaperOffClick(object sender, RoutedEventArgs e)
+    {
+        Wallpaper.Remove();
+        ShowWallpaperButtons();
+        Restyle();
+    }
+
+    void WallpaperLevelChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || WallpaperLevel.SelectedIndex == Settings.WallpaperLevel) return;
+        Settings.WallpaperLevel = WallpaperLevel.SelectedIndex;
+        Restyle();
     }
 
     void Restyle()

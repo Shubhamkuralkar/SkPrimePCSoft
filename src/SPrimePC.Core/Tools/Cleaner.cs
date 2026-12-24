@@ -32,6 +32,41 @@ public static class Cleaner
         ];
     }
 
+    /// <summary>More places, for a deep clean. Programs build all of this again when they need it.</summary>
+    public static List<CleanCategory> DeepCategories()
+    {
+        var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
+        string[] parts = ["Cache", "Code Cache", "GPUCache", "CachedData"];
+        // Only folders with these exact names, never the app folder itself: that holds logins and settings.
+        string[] Parts(params string[] apps) => [.. apps.SelectMany(a => parts.Select(p => Path.Combine(a, p)))];
+        string[] Inside(string folder) => Directory.Exists(folder) ? Directory.GetDirectories(folder) : [];
+        return
+        [
+            new("Other browsers' cache", "Firefox and Brave page cache. Passwords, history and logins stay",
+                [.. Inside(Path.Combine(local, @"Mozilla\Firefox\Profiles")).Select(p => Path.Combine(p, "cache2")), .. Parts(Inside(Path.Combine(local, @"BraveSoftware\Brave-Browser\User Data")))], TimeSpan.Zero),
+            new("App cache", "Teams, Slack, Discord and VS Code. Chats, logins and settings stay",
+                Parts([.. new[] { @"Microsoft\Teams", "Slack", "discord", "Code" }.Select(a => Path.Combine(roaming, a)), .. Inside(Path.Combine(local, @"Packages\MSTeams_8wekyb3d8bbwe\LocalCache\Microsoft\MSTeams\EBWebView"))]), TimeSpan.Zero),
+            new("Graphics cache", "Games and design apps may load slower the first time",
+                [Path.Combine(local, "D3DSCache"), Path.Combine(local, @"NVIDIA\DXCache"), Path.Combine(local, @"AMD\DxCache"), Path.Combine(local, @"Intel\ShaderCache")], TimeSpan.Zero),
+            new("Developer downloads", "npm, pip and NuGet copies. They are downloaded again when a project needs them",
+                [Path.Combine(local, "npm-cache"), Path.Combine(local, @"pip\Cache"), Path.Combine(local, @"NuGet\v3-cache")], TimeSpan.Zero, SelectedByDefault: false)
+        ];
+    }
+
+    /// <summary>Only administrators can change these folders, so they are cleaned by the helper in <see cref="AdminTask"/>.</summary>
+    internal static List<CleanCategory> AdminCategories()
+    {
+        var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+        var week = TimeSpan.FromDays(7);
+        return
+        [
+            new("Update downloads", "", [Path.Combine(windows, @"SoftwareDistribution\Download")], week),
+            new("Windows logs", "", [Path.Combine(windows, @"Logs\CBS")], week),
+            new("Windows crash files", "", [Path.Combine(windows, "Minidump"), Path.Combine(windows, "LiveKernelReports")], week)
+        ];
+    }
+
     static string[] BrowserCaches(string local)
     {
         string[] roots = [Path.Combine(local, @"Google\Chrome\User Data"), Path.Combine(local, @"Microsoft\Edge\User Data")];

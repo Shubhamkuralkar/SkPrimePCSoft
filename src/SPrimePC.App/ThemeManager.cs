@@ -38,16 +38,22 @@ public static class ThemeManager
         var r = Application.Current.Resources;
         void Set(string key, Color color) { var b = new SolidColorBrush(color); b.Freeze(); r[key] = b; }
         Set("Back", Parse(Current.Back)); Set("Panel", Parse(Current.Panel)); Set("Raised", Parse(Current.Raised));
-        Set("Line", Parse(Current.Line)); Set("Text", Parse(Current.Text)); Set("Muted", Parse(Current.Muted));
+        Set("Line", Parse(Current.Line)); Set("Text", Parse(Current.Text)); Set("Muted", Mix(Parse(Current.Muted), Parse(Current.Text), Math.Min(1, Wallpaper.Strength * 1.8))); // stays readable on a picture
         Set("Accent", accentColor);
         Set("OnAccent", Luminance(accentColor) > 0.36 ? Color.FromRgb(16, 18, 24) : Colors.White);
         Set("AccentSoft", Color.FromArgb(Current.Dark ? (byte)48 : (byte)28, accentColor.R, accentColor.G, accentColor.B));
         Set("Danger", Parse(Current.Dark ? "#FF8A80" : "#B3261E"));
         Set("Good", Parse(Current.Dark ? "#7FD69A" : "#1E7A3C"));
-        foreach (Window window in Application.Current.Windows) StyleTitleBar(window);
+        foreach (Window window in Application.Current.Windows) { StyleTitleBar(window); (window as MainWindow)?.ShowWallpaper(); }
     }
 
     static Color Parse(string hex) => (Color)ColorConverter.ConvertFromString(hex);
+
+    static Color Mix(Color a, Color b, double share)
+    {
+        byte M(byte x, byte y) => (byte)Math.Round(x + (y - x) * share);
+        return Color.FromRgb(M(a.R, b.R), M(a.G, b.G), M(a.B, b.B));
+    }
 
     static double Luminance(Color c)
     {

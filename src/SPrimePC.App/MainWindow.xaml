@@ -1,23 +1,39 @@
-<Window x:Class="SPrimePC.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:SPrimePC.App.Views"
+<Window x:Class="SPrimePC.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:v="clr-namespace:SPrimePC.App.Views" xmlns:a="clr-namespace:SPrimePC.App"
         Title="SPrimePC" Icon="Assets/app.ico" Width="1120" Height="740" MinWidth="900" MinHeight="600" WindowStartupLocation="CenterScreen"
         Background="{DynamicResource Back}" Foreground="{DynamicResource Text}" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome><WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="-1" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+  <Grid Background="{DynamicResource Back}" ClipToBounds="True">
+  <Image x:Name="Wall" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+  <DockPanel>
+  <a:TitleBar x:Name="Bar" DockPanel.Dock="Top"/>
   <Grid>
     <DockPanel x:Name="Shell" Visibility="Collapsed">
-      <DockPanel DockPanel.Dock="Left" Width="204" Margin="12,14,0,14">
+      <DockPanel DockPanel.Dock="Left" Width="204" Margin="12,6,0,14">
         <Button DockPanel.Dock="Bottom" Content="Lock SPrimePC" Click="LockClick" ToolTip="Lock the app now (Ctrl+L)"/>
-        <StackPanel x:Name="NavList">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,0,8" Focusable="False"><StackPanel x:Name="NavList">
           <RadioButton x:Name="NavHome" Style="{StaticResource Nav}" Tag="&#xE80F;" Content="Overview" Checked="Navigate"/>
-          <RadioButton Style="{StaticResource Nav}" Tag="&#xE72E;" Content="Lock files" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE945;" Content="Speed up" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE95E;" Content="PC health" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE774;" Content="Internet" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xEDA2;" Content="Disk map" Checked="Navigate"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE8B7;" Content="Big files" Checked="Navigate"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE8C8;" Content="Duplicates" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE91B;" Content="Photos" Checked="Navigate"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE74D;" Content="Clean up" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE81C;" Content="Clear history" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xECAA;" Content="Uninstall apps" Checked="Navigate"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE7E8;" Content="Startup apps" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE9F5;" Content="Services" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE72E;" Content="Lock files" Checked="Navigate"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE8F1;" Content="Backup" Checked="Navigate"/>
+          <RadioButton Style="{StaticResource Nav}" Tag="&#xE787;" Content="Bills" Checked="Navigate"/>
           <RadioButton Style="{StaticResource Nav}" Tag="&#xE713;" Content="Settings" Checked="Navigate"/>
-        </StackPanel>
+        </StackPanel></ScrollViewer>
       </DockPanel>
-      <ContentControl x:Name="Page" Margin="28,20,28,20" Focusable="False"/>
+      <ContentControl x:Name="Page" Margin="28,12,28,20" Focusable="False"/>
     </DockPanel>
     <ContentControl x:Name="Gate" Focusable="False"/>
+  </Grid>
+  </DockPanel>
   </Grid>
 </Window>

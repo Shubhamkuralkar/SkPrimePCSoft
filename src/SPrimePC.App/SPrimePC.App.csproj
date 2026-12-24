@@ -1,29 +1,32 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
     <AssemblyName>SPrimePC</AssemblyName>
     <RootNamespace>SPrimePC.App</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.5.0</Version>
     <Product>SPrimePC</Product>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
-    <UseWindowsForms>true</UseWindowsForms>
     <PlatformTarget>x64</PlatformTarget>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <!-- WinForms is only used for the tray icon; its global usings clash with WPF names. -->
-    <Using Remove="System.Windows.Forms" />
-    <Using Remove="System.Drawing" />
+    <!-- Precompiling these doubles their size, and little of them is used. -->
+    <PublishReadyToRunExclude Include="Microsoft.Windows.SDK.NET.dll;WinRT.Runtime.dll;OpenCvSharp.dll" />
     <Using Include="SPrimePC.Core" />
     <Resource Include="Assets\app.ico" />
     <Resource Include="Assets\shield.png" />
     <ProjectReference Include="..\SPrimePC.Core\SPrimePC.Core.csproj" />
     <None Include="..\..\models\*.onnx" LinkBase="models" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- Tools for developers that come with .NET. The app runs without them. -->
+  <Target Name="LeaveOutDebuggers" AfterTargets="ResolveRuntimePackAssets">
+    <ItemGroup>
+      <RuntimePackAsset Remove="@(RuntimePackAsset)" Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(Filename)', '^(mscordaccore.*|mscordbi|createdump|Microsoft\.DiaSymReader\.Native.*)$'))" />
+    </ItemGroup>
+  </Target>
 </Project>

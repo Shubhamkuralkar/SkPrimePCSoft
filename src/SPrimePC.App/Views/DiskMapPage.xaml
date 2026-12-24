@@ -1,0 +1,23 @@
+<UserControl x:Class="SPrimePC.App.Views.DiskMapPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+      <TextBlock Style="{StaticResource H1}" Text="Disk map"/>
+      <TextBlock Style="{StaticResource Note}" Margin="0,4,0,16" Text="See what is filling your drive. Bigger boxes take more space. Select a folder to look inside it."/>
+      <WrapPanel><ComboBox x:Name="Where" Width="190" Margin="0,0,8,8" SelectionChanged="WhereChanged" AutomationProperties.Name="Where to look"/><Button x:Name="ScanButton" Style="{StaticResource Primary}" Content="Draw map" Margin="0,0,8,8" Click="ScanClick"/></WrapPanel>
+      <TextBlock x:Name="Status" Style="{StaticResource Note}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,2,0,8" Text="Choose a place, then select Draw map. A full drive can take a few minutes."/>
+      <DockPanel x:Name="PathBar" Visibility="Collapsed" Margin="0,0,0,8">
+        <Button x:Name="ShowButton" DockPanel.Dock="Right" Content="Show in folder" Click="ShowClick" Padding="12,5"/>
+        <Button x:Name="UpButton" DockPanel.Dock="Left" Content="Up" Click="UpClick" Padding="12,5" Margin="0,0,8,0"/>
+        <WrapPanel x:Name="Crumbs" VerticalAlignment="Center"/>
+      </DockPanel>
+    </StackPanel>
+    <Border x:Name="ListCard" DockPanel.Dock="Right" Style="{StaticResource Card}" Width="290" Padding="6" Margin="12,0,0,0" Visibility="Collapsed">
+      <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsControl x:Name="List" Focusable="False"><ItemsControl.ItemTemplate><DataTemplate>
+        <Button Style="{StaticResource Link}" Foreground="{DynamicResource Text}" HorizontalContentAlignment="Stretch" Padding="8,6" Click="RowClick" ToolTip="{Binding Path}">
+          <StackPanel><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding SizeText}" Foreground="{DynamicResource Muted}" Margin="8,0,0,0"/><TextBlock Text="{Binding Node.Name}" TextTrimming="CharacterEllipsis"/></DockPanel>
+          <ProgressBar Height="4" Margin="0,5,0,0" Maximum="1" Value="{Binding Node.ShareOfParent, Mode=OneWay}"/></StackPanel>
+        </Button></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+    </Border>
+    <Canvas x:Name="Map" ClipToBounds="True" SizeChanged="MapSizeChanged"/>
+  </DockPanel>
+</UserControl>

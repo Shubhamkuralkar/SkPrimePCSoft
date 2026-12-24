@@ -26,6 +26,18 @@ public static class Deleter
         return new(deleted, failed);
     }
 
+    /// <summary>Moves leftover settings folders to the Recycle Bin. Only folders inside AppData are accepted. Returns those that remain.</summary>
+    public static List<string> RecycleLeftovers(IEnumerable<string> folders, IntPtr owner = default)
+    {
+        var appData = Path.GetDirectoryName(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData))!;
+        var all = folders.ToList();
+        // At least AppData\Local\Name deep, so a whole AppData area can never be passed in.
+        var allowed = all.Where(f => Directory.Exists(f) && SafePaths.IsUnder(f, appData) && !SafePaths.IsProtected(f) &&
+            Path.GetRelativePath(appData, f).Split('\\').Length >= 2 && (File.GetAttributes(f) & FileAttributes.ReparsePoint) == 0).ToList();
+        Recycle(allowed, owner);
+        return [.. all.Where(Directory.Exists)];
+    }
+
     static void Recycle(List<string> paths, IntPtr owner)
     {
         if (paths.Count == 0) return;

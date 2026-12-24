@@ -53,6 +53,8 @@ public sealed class SystemMonitor
         finally { foreach (var p in processes) p.Dispose(); }
     }
 
+    public static bool PluggedIn => GetSystemPowerStatus(out var power) && power.AcLine == 1;
+
     public static TimeSpan IdleTime()
     {
         var info = new LASTINPUTINFO { Size = 8 };
